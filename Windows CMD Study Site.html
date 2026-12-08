@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Windows CMD & Computer Applications – Study Site</title>
+<meta name="claude:search" content="Bilingual English and Arabic study site with 13 lessons on Windows Command Prompt, Windows Settings, accessories and application software. Has practice questions, a final exam with scoring, vocabulary and progress tracking. Looks like a dark flashcard-style course page.">
+<style>
+:root{--bg:#f1f5f9;--card:#fff;--card2:#e8eef6;--text:#0f172a;--muted:#475569;--accent:#0369a1;--accent2:#6d28d9;--ok:#15803d;--bad:#b91c1c;--line:#cbd5e1;--code:#e2e8f0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f172a;--card:#1e293b;--card2:#273449;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8;--accent2:#a78bfa;--ok:#4ade80;--bad:#f87171;--line:#ffffff1f;--code:#0b1220}}
+:root[data-theme="dark"]{--bg:#0f172a;--card:#1e293b;--card2:#273449;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8;--accent2:#a78bfa;--ok:#4ade80;--bad:#f87171;--line:#ffffff1f;--code:#0b1220}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;padding:12px 12px 60px}
+.wrap{max-width:900px;margin:0 auto}
+h1{font-size:1.4rem;text-align:center;margin:12px 0 2px}
+.sub{text-align:center;color:var(--muted);font-size:.85rem;margin-bottom:12px}
+.ar{display:block;direction:rtl;text-align:right;color:var(--muted);font-size:.9em;margin-top:3px}
+nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:6px 0;z-index:5}
+nav button,.btn{background:var(--card);color:var(--text);border:1px solid var(--line);padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:600;font-size:.85rem}
+nav button.on,.btn.pri{background:var(--accent2);color:#fff;border-color:transparent}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h2{font-size:1.05rem;color:var(--accent)}
+.tag{font-size:.65rem;padding:1px 8px;border-radius:999px;border:1px solid currentColor;margin-left:6px;vertical-align:middle}
+.H{color:var(--bad)}.M{color:#b45309}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--card2)}
+code{font-family:Consolas,monospace;background:var(--code);padding:1px 6px;border-radius:5px;color:var(--accent);font-size:.9em}
+.note{background:var(--card2);border-radius:10px;padding:8px 10px;margin:8px 0;font-size:.88rem}
+h3{font-size:.92rem;margin:12px 0 4px;color:var(--accent2)}
+.q{background:var(--card2);border-radius:10px;padding:10px;margin:8px 0}
+.q .t{font-weight:600;font-size:.9rem}
+.opts{display:flex;flex-direction:column;gap:5px;margin-top:8px}
+.opts button{text-align:left;background:var(--card);color:var(--text);border:1px solid var(--line);padding:8px 10px;border-radius:8px;cursor:pointer;font-size:.86rem}
+.opts button.c{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 22%,transparent)}
+.opts button.w{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 22%,transparent)}
+.fb{display:none;margin-top:8px;font-size:.85rem;border-left:3px solid var(--accent);padding-left:8px}
+.fb.s{display:block}
+.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+.vg div{background:var(--card2);border-radius:8px;padding:6px 10px;font-size:.85rem}
+.bar{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin:8px 0}
+.bar div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.big{font-size:2.2rem;font-weight:800;color:var(--accent);text-align:center}
+.hid{display:none}
+.done{background:var(--ok);color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Windows CMD & Computer Applications</h1>
+<p class="sub">English-first • دعم عربي كامل • 13 دروس + امتحان نهائي</p>
+<nav id="nav"><button data-t="lessons" class="on">📘 Lessons</button><button data-t="vocab">🗂 Vocabulary</button><button data-t="exam">📝 Exam</button><button data-t="results">📊 Results</button></nav>
+<section id="lessons"></section>
+<section id="vocab" class="hid"><div class="card"><h2>Vocabulary / المفردات</h2><div class="vg" id="vg"></div></div></section>
+<section id="exam" class="hid"><div class="card"><h2>Final Exam / الامتحان النهائي</h2><span class="ar">أجب عن كل الأسئلة ثم اضغط تسليم.</span><div id="ex"></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn pri" id="sub">Submit / تسليم</button><button class="btn" id="rst">Reset / إعادة</button></div><div id="sc" class="card hid" style="margin-top:12px"></div></div></section>
+<section id="results" class="hid"><div class="card"><h2>Progress / تقدمك</h2><p>Lessons: <b id="lc">0</b> / 13</p><div class="bar"><div id="lp"></div></div><p>Last score: <b id="ls">—</b> (<span id="lcor">—</span> ✔ / <span id="lwr">—</span> ✘)</p><button class="btn pri" id="pw" style="margin-top:10px">Practice missed questions / تدرّب على أخطائك</button><div id="pa"></div></div></section>
+</div>
+<script>
+const TF=["True / صحيح","False / خطأ"];
+const L=[
+{t:"What CMD Is and How to Open It",a:"ما هو CMD وكيف يُفتح",p:"H",
+rows:[["Win + R → cmd","Run dialog","نافذة التشغيل"],["Start → search CMD","Start menu","قائمة ابدأ"],["Right-click → Run as administrator","Admin mode","التشغيل كمسؤول"]],
+n:["CMD is a text-based Windows interface: type a command, press Enter. Commands are generally not case-sensitive. Use admin mode only when required.","CMD واجهة نصية: تكتب أمرًا وتضغط Enter. الأوامر غير حساسة لحالة الأحرف عمومًا. استخدم وضع المسؤول عند الحاجة فقط."],
+v:[["Command Prompt","موجه الأوامر"],["Administrator","مسؤول النظام"],["Case-sensitive","حساس لحالة الأحرف"]],
+q:[["What is CMD?","ما هو CMD؟",["A text-based Windows interface","A web browser","A spreadsheet","A hardware device"],0,"CMD واجهة نصية في ويندوز."],["Commands in CMD are generally case-sensitive.","الأوامر حساسة لحالة الأحرف عمومًا.",TF,1,"الأوامر غير حساسة لحالة الأحرف عمومًا."]]},
+{t:"First Commands and Help",a:"الأوامر الأولى والمساعدة",p:"H",
+rows:[["help","Lists commands","قائمة الأوامر"],["dir /?","Help for one command","مساعدة أمر معين"],["cls","Clears the screen","مسح الشاشة"],["ver","Windows version","إصدار ويندوز"],["whoami","Current user","المستخدم الحالي"],["hostname","Computer name","اسم الجهاز"],["exit","Closes CMD","إغلاق النافذة"]],
+n:["Up/Down arrows recall earlier commands. Ctrl + C interrupts a running command.","الأسهم لأعلى/أسفل تستدعي الأوامر السابقة، وCtrl + C يوقف الأمر الجاري."],
+v:[["Clear screen","مسح الشاشة"],["Interrupt","إيقاف"]],
+q:[["Which command clears the screen?","أي أمر يمسح الشاشة؟",["cls","ver","help","exit"],0,"cls يمسح الشاشة."],["whoami shows the current user account.","whoami يعرض حساب المستخدم الحالي.",TF,0,"صحيح، whoami يعرض المستخدم الحالي."]]},
+{t:"Moving Around Folders",a:"التنقل بين المجلدات",p:"H",
+rows:[["dir","List files/folders","عرض المحتويات"],["dir /a","Show hidden too","عرض المخفي أيضًا"],["cd folder","Enter folder","الدخول لمجلد"],["cd ..","Up one level","مجلد للأعلى"],["cd \\","Drive root","جذر القرص"],["cd /d D:\\Projects","Change drive + folder","تغيير القرص والمجلد"],["tree /f","Folder tree with files","شجرة المجلدات مع الملفات"]],
+n:["Paths with spaces need double quotes: cd \"C:\\Program Files\".","المسارات التي فيها مسافات توضع بين علامتي تنصيص."],
+v:[["Directory","مجلد"],["Root","الجذر"],["Path","مسار"]],
+q:[["Which command moves up one directory?","أي أمر يرجع مجلدًا للأعلى؟",["cd ..","cd \\","dir /a","tree"],0,"cd .. يرجع مجلدًا للأعلى."],["Paths with spaces go in double quotes.","المسار ذو المسافات بين علامات تنصيص.",TF,0,"صحيح."]]},
+{t:"Creating, Copying, Moving, Deleting",a:"إنشاء ونسخ ونقل وحذف الملفات",p:"H",
+rows:[["mkdir Test","Create folder","إنشاء مجلد"],["rmdir Test","Remove empty folder","حذف مجلد فارغ"],["rmdir /s Test","Remove folder + contents (destructive)","حذف المجلد ومحتوياته (مدمّر)"],["del file.txt","Delete file","حذف ملف"],["copy a.txt b.txt","Copy file","نسخ ملف"],["xcopy / robocopy","Copy folders","نسخ المجلدات"],["move a.txt D:\\","Move file","نقل ملف"],["ren old.txt new.txt","Rename","إعادة تسمية"]],
+n:["del and rmdir can permanently remove data. Check with cd and dir first.","del وrmdir قد يحذفان نهائيًا. تحقق بـ cd وdir قبل الحذف."],
+v:[["Rename","إعادة تسمية"],["Destructive","مدمّر"]],
+q:[["Which command renames a file?","أي أمر يعيد تسمية ملف؟",["ren","del","copy","dir"],0,"ren يعيد التسمية."],["rmdir /s is destructive.","rmdir /s مدمّر.",TF,0,"صحيح، يحذف المجلد ومحتوياته."]]},
+{t:"Text, Searching, Redirection",a:"النصوص والبحث وإعادة التوجيه",p:"H",
+rows:[["echo Hello","Print text","طباعة نص"],["echo Hello > file.txt","Write (overwrite)","كتابة مع الاستبدال"],["echo Hello >> file.txt","Append","إضافة للنهاية"],["type file.txt","Show text file","عرض ملف نصي"],["find \"word\" file.txt","Search literal text","بحث عن نص"],["findstr \"word\" file.txt","Search with more options","بحث بخيارات أكثر"],["dir > listing.txt","Save output to file","حفظ المخرجات"]],
+n:["> overwrites the file; >> appends.","العامل > يستبدل المحتوى، و>> يضيف في النهاية."],
+v:[["Overwrite","استبدال"],["Append","إضافة في النهاية"]],
+q:[["Which operator appends to a file?",">> أم >؟ أي عامل يضيف؟",[">>",">","<","|"],0,">> يضيف للملف."],["The > operator overwrites the file.","العامل > يستبدل الملف.",TF,0,"صحيح."]]},
+{t:"Networking Commands",a:"أوامر الشبكات",p:"H",
+rows:[["ipconfig /all","Detailed IP info","معلومات IP تفصيلية"],["ipconfig /flushdns","Clear DNS cache","مسح ذاكرة DNS"],["ping host","Test reachability","اختبار الوصول"],["tracert host","Route hops","مسار القفزات"],["nslookup domain","Query DNS","استعلام DNS"],["netstat -ano","Connections + PIDs","الاتصالات ومعرّفات العمليات"],["getmac","MAC address","عنوان MAC"]],
+n:["127.0.0.1 tests the local TCP/IP stack. Ping failing alone does not prove a site is down (some hosts block ping).","127.0.0.1 يختبر حزمة TCP/IP المحلية. فشل ping وحده لا يثبت تعطل الموقع."],
+v:[["Reachability","إمكانية الوصول"],["DNS","نظام أسماء النطاقات"],["Route hops","قفزات المسار"]],
+q:[["Which command queries DNS?","أي أمر يستعلم DNS؟",["nslookup","ping","ipconfig","getmac"],0,"nslookup يستعلم DNS."],["A failed ping always proves a site is down.","فشل ping يثبت أن الموقع معطل.",TF,1,"خطأ، بعض المضيفين يحجبون ping."]]},
+{t:"Windows and Hardware Diagnostics",a:"تشخيص ويندوز والعتاد",p:"M",
+rows:[["systeminfo","Edition, build, hardware","معلومات النظام"],["driverquery","Installed drivers","التعريفات"],["sfc /scannow","Check system files (admin)","فحص ملفات النظام"],["DISM ... /CheckHealth","Check corruption","فحص التلف"],["chkdsk C:","Filesystem status","حالة القرص"],["powercfg /batteryreport","Battery report HTML","تقرير البطارية"],["dxdiag","DirectX tool","أداة DirectX"]],
+n:["Run SFC/DISM as administrator. Back up data before filesystem repair.","شغّل SFC وDISM كمسؤول، وخذ نسخة احتياطية قبل إصلاح نظام الملفات."],
+v:[["Diagnostics","تشخيص"],["Driver","تعريف"],["Corruption","تلف"]],
+q:[["Which command checks protected system files?","أي أمر يفحص ملفات النظام المحمية؟",["sfc /scannow","ping","dir","echo"],0,"sfc /scannow."],["powercfg /batteryreport makes an HTML battery report.","ينشئ تقرير بطارية HTML.",TF,0,"صحيح."]]},
+{t:"Processes and Launching Apps",a:"العمليات وتشغيل التطبيقات",p:"M",
+rows:[["tasklist","Running processes","العمليات الجارية"],["tasklist /svc","Services per process","الخدمات"],["taskkill /IM notepad.exe","Stop by name","إيقاف بالاسم"],["taskkill /PID 1234 /F","Force kill","إنهاء قسري"],["start notepad","Launch Notepad","تشغيل Notepad"],["start .","Open folder in Explorer","فتح المجلد"]],
+n:["Avoid ending unfamiliar system processes. Forced termination can lose unsaved work.","تجنب إنهاء عمليات النظام غير المألوفة؛ الإنهاء القسري قد يضيّع العمل غير المحفوظ."],
+v:[["Process","عملية"],["Terminate","إنهاء"],["Launch","تشغيل"]],
+q:[["Which command lists running processes?","أي أمر يعرض العمليات؟",["tasklist","start","dir","ping"],0,"tasklist."],["taskkill /F may cause lost work.","taskkill /F قد يسبب فقدان العمل.",TF,0,"صحيح."]]},
+{t:"Command Operators and Pipes",a:"عوامل الأوامر والأنابيب",p:"H",
+rows:[["a & b","Run b always","تشغيل b دائمًا"],["a && b","Run b only if a succeeds","إذا نجح a"],["a || b","Run b only if a fails","إذا فشل a"],["> / >>","Redirect (overwrite / append)","إعادة توجيه"],["a | b","Pass output of a to b","تمرير المخرجات"],["2> / 2>&1","Redirect errors","توجيه الأخطاء"]],
+n:["Chain with & && ||; pipe with |.","للتسلسل: & و&& و||، وللأنابيب: |."],
+v:[["Pipe","أنبوب"],["Operator","عامل"],["Standard output","المخرجات القياسية"]],
+q:[["Which operator runs the next command only if the previous succeeds?","أي عامل يشغل التالي فقط عند نجاح السابق؟",["&&","&","||","|"],0,"&& عند النجاح."],["| passes output from one command to another.","| يمرر المخرجات لأمر آخر.",TF,0,"صحيح."]]},
+{t:"Environment Variables and Paths",a:"متغيرات البيئة والمسارات",p:"M",
+rows:[["%USERPROFILE%","User profile folder","مجلد المستخدم"],["%TEMP%","Temp files","الملفات المؤقتة"],["%WINDIR%","Windows folder","مجلد ويندوز"],["%PATH%","Executable search folders","مسارات البحث"],["set","List variables","عرض المتغيرات"],["set NAME=value","Set for this session","تعيين للجلسة"]],
+n:["Variables set with set last only for the current CMD window.","المتغيرات المعينة بـ set تدوم لنافذة CMD الحالية فقط."],
+v:[["Environment variable","متغير بيئة"],["Temporary","مؤقت"]],
+q:[["Which variable is the user's profile folder?","أي متغير هو مجلد المستخدم؟",["%USERPROFILE%","%TEMP%","%WINDIR%","%PATH%"],0,"%USERPROFILE%."],["set NAME=value lasts only for the current window.","يدوم لنافذة CMD الحالية فقط.",TF,0,"صحيح."]]},
+{t:"Windows 10 Settings",a:"إعدادات ويندوز 10",p:"H",
+rows:[["System","Display, sound, notifications, power","العرض والصوت والإشعارات والطاقة"],["Devices","Bluetooth, printers, mouse","بلوتوث وطابعات وماوس"],["Network & Internet","Wi-Fi, airplane mode, VPN","واي فاي ووضع الطيران وVPN"],["Personalization","Background, lock screen, colors","الخلفية وشاشة القفل والألوان"],["Apps","Uninstall, defaults","إزالة وتطبيقات افتراضية"],["Accounts","Accounts, email, sync","الحسابات"],["Time & Language","Speech, region, date","الوقت واللغة"],["Update & Security","Windows Update, backup","التحديث والأمان"]],
+n:["Open Settings from Start (gear icon). Date & Time: Settings → Time & Language. Sound: Settings → System → Sound.","تُفتح الإعدادات من ابدأ (الترس). التاريخ والوقت تحت الوقت واللغة، والصوت تحت النظام."],
+v:[["Personalization","تخصيص"],["Time zone","منطقة زمنية"]],
+q:[["Where is Date & Time configured?","أين يُضبط التاريخ والوقت؟",["Time & Language","Devices","Apps","Accounts"],0,"تحت الوقت واللغة."],["System includes display, sound, notifications and power.","النظام يشمل العرض والصوت والإشعارات والطاقة.",TF,0,"صحيح."]]},
+{t:"Windows Accessories",a:"ملحقات ويندوز",p:"H",
+rows:[["Notepad","Create/edit text files (e.g. Student_Info.txt)","ملفات نصية"],["Paint","Simple drawings; Fill and Text tools (My_House.png)","رسم بسيط"],["Calculator","Standard mode: + − × ÷ %","الآلة الحاسبة"],["Snipping Tool","Capture rectangular area, save screenshot","لقطات الشاشة"],["Character Map","Special characters","الرموز الخاصة"],["Sticky Notes","Quick notes","ملاحظات سريعة"]],
+n:["Accessories are small utilities for everyday tasks.","الملحقات أدوات صغيرة للمهام اليومية."],
+v:[["Accessories","ملحقات"],["Screenshot","لقطة شاشة"],["Utility","أداة مساعدة"]],
+q:[["Which accessory creates simple drawings?","أي ملحق للرسم البسيط؟",["Paint","Notepad","Calculator","Snipping Tool"],0,"Paint."],["Snipping Tool captures screenshots.","Snipping Tool يلتقط لقطات الشاشة.",TF,0,"صحيح."]]},
+{t:"Application Software",a:"برمجيات التطبيقات",p:"H",
+rows:[["Define","Computer applications","تعريف تطبيقات الحاسوب"],["Identify","Major types of application software","أنواع برمجيات التطبيقات"],["Explain","Functions of common applications","وظائف التطبيقات الشائعة"],["Describe","Computers in professional fields","الحاسوب في المهن"],["Identify","Advantages and limitations","المزايا والقيود"],["Understand","Basic computer security principles","مبادئ الأمان الأساسية"]],
+n:["Application software performs user tasks, spans many professions, and requires security awareness.","برمجيات التطبيقات تؤدي مهام المستخدم، وتُستخدم في مهن كثيرة، وتتطلب وعيًا أمنيًا."],
+v:[["Application software","برمجيات التطبيقات"],["Security principles","مبادئ الأمان"]],
+q:[["What is the focus of application software?","ما تركيز برمجيات التطبيقات؟",["Performing user tasks","Managing hardware only","Booting the computer","Cooling the CPU"],0,"أداء مهام المستخدم."],["Basic computer security is a learning objective.","أمن الحاسوب الأساسي هدف تعلم.",TF,0,"صحيح."]]}
+];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const S={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function renderQ(q,n,box,cb){
+ const d=el('div','q'),t=el('div','t',n+'. '+q[0]);d.append(t,el('span','ar',q[1]));
+ const o=el('div','opts'),fb=el('div','fb');
+ q[2].forEach((x,i)=>{const b=el('button','',String.fromCharCode(65+i)+'. '+x);
+  b.onclick=()=>{if(o.dataset.d)return;o.dataset.d=1;const bs=o.children;
+   bs[q[3]].classList.add('c');if(i!==q[3])b.classList.add('w');
+   fb.classList.add('s');fb.textContent=(i===q[3]?'✔ ':'✘ ')+q[4];if(cb)cb(i===q[3])};
+  o.append(b)});
+ d.append(o,fb);box.append(d)}
+let done=S.get('cmd_done',[]);
+function prog(){$$('.md').forEach(b=>{if(done.includes(b.dataset.i)){b.textContent='✔ Completed / تم';b.classList.add('done')}});
+ $('#lc').textContent=done.length;$('#lp').style.width=done.length/L.length*100+'%'}
+const pool=[];
+L.forEach((l,i)=>{
+ const c=el('div','card'),h=el('h2','',(i+1)+'. '+l.t);const tg=el('span','tag '+l.p,l.p==='H'?'HIGH':'MEDIUM');h.append(tg);
+ c.append(h,el('span','ar',l.a));
+ const w=el('div','tbl'),tb=el('table');tb.innerHTML='<tr><th>Command / Topic</th><th>Meaning</th><th>المعنى</th></tr>';
+ l.rows.forEach(r=>{const tr=el('tr'),a=el('td'),k=el('code','',r[0]);a.append(k);tr.append(a,el('td','',r[1]),el('td','',r[2]));tr.lastChild.dir='rtl';tb.append(tr)});
+ w.append(tb);c.append(w);
+ const n=el('div','note',l.n[0]);n.append(el('span','ar',l.n[1]));c.append(n);
+ c.append(el('h3','','Practice / تدريب'));
+ l.q.forEach((q,j)=>{renderQ(q,j+1,c);pool.push(q)});
+ const b=el('button','btn md','Mark completed / تم الدرس');b.dataset.i=i;
+ b.onclick=()=>{if(!done.includes(String(i))){done.push(String(i));S.set('cmd_done',done);prog()}};
+ c.append(b);$('#lessons').append(c)});
+L.forEach(l=>l.v.forEach(v=>{const d=el('div');d.append(el('b','',v[0]),document.createTextNode(' — '+v[1]));$('#vg').append(d)}));
+prog();
+$$('#nav button').forEach(b=>b.onclick=()=>{$$('#nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ ['lessons','vocab','exam','results'].forEach(s=>$('#'+s).classList.toggle('hid',s!==b.dataset.t));
+ if(b.dataset.t==='results')showRes();window.scrollTo(0,0)});
+/* exam */
+let res={};
+function buildExam(){$('#ex').textContent='';res={};$('#sc').classList.add('hid');
+ pool.forEach((q,i)=>renderQ(q,i+1,$('#ex'),ok=>res[i]=ok))}
+buildExam();
+$('#rst').onclick=buildExam;
+$('#sub').onclick=()=>{
+ const a=Object.keys(res).length;
+ if(a<pool.length&&!confirm('بقيت '+(pool.length-a)+' أسئلة بلا إجابة. هل تريد التسليم؟'))return;
+ let c=0;const wr=[];pool.forEach((q,i)=>{if(res[i])c++;else wr.push(i)});
+ const p=Math.round(c/pool.length*100);
+ const s=$('#sc');s.classList.remove('hid');s.textContent='';
+ s.append(el('div','big',p+'%'),el('p','','Correct: '+c+' | Incorrect: '+wr.length),el('span','ar','النتيجة: '+p+'% — صحيحة '+c+' — خاطئة '+wr.length));
+ S.set('cmd_res',{p,c,w:wr.length,wr});showRes()};
+function showRes(){const r=S.get('cmd_res',null);prog();
+ if(r){$('#ls').textContent=r.p+'%';$('#lcor').textContent=r.c;$('#lwr').textContent=r.w}}
+$('#pw').onclick=()=>{const r=S.get('cmd_res',null),a=$('#pa');a.textContent='';
+ if(!r||!r.wr.length){a.append(el('p','',r?'No mistakes — great! / لا أخطاء، ممتاز!':'Take the exam first. / أجرِ الامتحان أولًا.'));return}
+ r.wr.forEach((i,k)=>renderQ(pool[i],k+1,a))};
+showRes();
+</script>
+</body>
+</html>
